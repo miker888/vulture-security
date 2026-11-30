@@ -1,14 +1,25 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
-const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+const url = (process.env.NEXT_PUBLIC_SUPABASE_URL || "").trim();
+const key = (process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || "").trim();
 
-// Null until the project's URL and publishable key are set, so the site
-// still builds and renders before Supabase is connected.
-export const supabase: SupabaseClient | null =
-  url && key
-    ? createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } })
-    : null;
+function makeClient(): SupabaseClient | null {
+  if (!url || !key) return null;
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return null;
+    return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
+  } catch {
+    // A missing or malformed setting must never break the build or the page.
+    // The forms fall back to email only.
+    console.warn("Supabase is not configured correctly; inquiries go by email only.");
+    return null;
+  }
+}
+
+// Null when the URL or key is missing or invalid, so the site still builds
+// and renders without Supabase.
+export const supabase: SupabaseClient | null = makeClient();
 
 // Every row this site writes is tagged with this key, so one Supabase project
 // can collect leads from several sites (same pattern as Aspire).
