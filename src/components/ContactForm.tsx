@@ -2,7 +2,8 @@
 
 import { useState, type FormEvent } from "react";
 import { site } from "@/lib/site";
-import { clean, EMAIL_RE, submitLead, supabase } from "@/lib/supabase";
+import { deliverLead, leadsConfigured } from "@/lib/leads";
+import { clean, EMAIL_RE } from "@/lib/supabase";
 import Icon from "./Icon";
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -44,7 +45,7 @@ export default function ContactForm() {
       return;
     }
 
-    if (!supabase) {
+    if (!leadsConfigured) {
       setStatus("error");
       setError(`The form isn't connected yet. Please call ${site.contact.phone} or email ${site.contact.email}.`);
       return;
@@ -52,7 +53,7 @@ export default function ContactForm() {
 
     setStatus("sending");
     setError(null);
-    const { ok } = await submitLead({
+    const { ok } = await deliverLead({
       name: `${first} ${last}`.trim(),
       email,
       phone: phone || null,

@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { assessmentOptions as opts, site } from "@/lib/site";
-import { clean, EMAIL_RE, submitLead, supabase } from "@/lib/supabase";
+import { deliverLead, leadsConfigured } from "@/lib/leads";
+import { clean, EMAIL_RE } from "@/lib/supabase";
 import { fieldClass, labelClass } from "./ContactForm";
 import Icon from "./Icon";
 
@@ -146,7 +147,7 @@ export default function AssessmentForm() {
     if (!EMAIL_RE.test(email)) return setError("Enter a valid email address.");
     if (contactBy === "Phone" && !phone) return setError("Enter a phone number, or choose email as the best way to reach you.");
 
-    if (!supabase) {
+    if (!leadsConfigured) {
       setError(`The form isn't connected yet. Please call ${site.contact.phone} or email ${site.contact.email}.`);
       return;
     }
@@ -165,7 +166,7 @@ export default function AssessmentForm() {
 
     setSending(true);
     setError(null);
-    const { ok } = await submitLead({
+    const { ok } = await deliverLead({
       name: `${first} ${last}`.trim(),
       email,
       phone: phone || null,

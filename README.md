@@ -83,22 +83,23 @@ The domain's DNS is at GoDaddy. Email is Microsoft 365, also through GoDaddy.
 | A | `@` | `185.199.110.153` | Website |
 | A | `@` | `185.199.111.153` | Website |
 | CNAME | `www` | `miker888.github.io` | Website, www redirects to the bare domain |
-| MX | `send` | from Resend | Lead alert email (Resend) |
-| TXT | `send` | from Resend | Lead alert email (Resend) |
-| TXT | `resend._domainkey` | from Resend | Lead alert email (Resend) |
 
 Leave the Microsoft 365 records alone: the root `MX` (`...mail.protection.outlook.com`), the root `TXT`
 records (`NETORG...onmicrosoft.com` and `v=spf1 include:secureserver.net -all`), `_dmarc`, `autodiscover`
 and any other email entries.
 
-## Email alerts for new leads
+## Email alerts for new inquiries
 
-[`supabase/lead-alerts.sql`](supabase/lead-alerts.sql) adds a trigger in the shared virus-demos project:
-every new lead with `site = 'vulture-security'` is emailed to info@vulturesecurity.ca through
-[Resend](https://resend.com) (free plan: 3,000 emails a month, 100 a day). Alerts come from
-`website@vulturesecurity.ca`, and replying goes straight to the visitor.
+Both forms do two things at once: save the inquiry to Supabase and post it to a Google Apps Script web app,
+which emails it to info@vulturesecurity.ca. A submission counts as sent if either one works, so one outage
+never loses a lead.
 
-- The Resend API key lives encrypted in Supabase Vault (`vulture_resend_api_key`), never in this repo.
-- If an email fails, the lead is still saved. Check sends with
-  `select created, status_code, content::text from net._http_response order by created desc limit 5;`
-- Turn alerts off with `drop trigger if exists email_vulture_lead on public.leads;`
+- Script: [`apps-script/Code.gs`](apps-script/Code.gs), with setup steps at the top. It runs in the Google
+  account that deployed it, so alerts come from that Gmail address as "Vulture Security Website".
+  Hitting Reply goes straight to the visitor.
+- The web app URL (ends in `/exec`) goes in `.env.production` as `NEXT_PUBLIC_INQUIRY_EMAIL_URL`. Push to `main`
+  to redeploy.
+- Limits: 30 alert emails an hour (flood guard), plus Google's daily Apps Script email quota. Every inquiry is
+  still saved in Supabase.
+- To change the script: Apps Script > Deploy > Manage deployments > edit > Version: New version > Deploy.
+  The URL stays the same.
