@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: "Book a Free Risk Assessment",
   description:
     "Tell us about your Calgary property or event. We'll walk the site with you and recommend security coverage that fits your budget. No cost, no obligation.",
+  alternates: { canonical: "/risk-assessment/" },
 };
 
 const steps = [

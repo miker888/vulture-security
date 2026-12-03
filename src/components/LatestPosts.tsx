@@ -11,9 +11,9 @@ export default function LatestPosts() {
       <div className="wrap">
         <SectionHeader
           tone="light"
-          eyebrow="From the field"
-          title="News and updates."
-          intro="Security insight, Calgary safety data and company news."
+          eyebrow="Security blog"
+          title="Guides for Calgary businesses."
+          intro="Plain answers on fire watch, patrols, loss prevention and choosing a security company."
         />
 
         <ul className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-4">
@@ -39,7 +39,7 @@ export default function LatestPosts() {
           href="/blog/"
           className="mt-8 inline-flex items-center gap-2 font-display text-lg font-bold uppercase tracking-[1px] text-brand-deep hover:text-graphite"
         >
-          All news and updates →
+          All security guides →
         </Link>
       </div>
     </section>

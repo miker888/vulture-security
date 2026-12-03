@@ -25,7 +25,7 @@ export const site = {
     phoneHref: "tel:+15872058148",
     email: "info@vulturesecurity.ca",
   },
-  // "News" is added automatically once at least one post is published.
+  // "Blog" is added automatically once at least one post is published.
   nav: [
     { label: "Services", href: "/#services" },
     { label: "Industries", href: "/#industries" },
@@ -39,7 +39,7 @@ export type NavItem = { label: string; href: string };
 
 export function navItems(showNews: boolean): NavItem[] {
   const items: NavItem[] = [...site.nav];
-  if (showNews) items.splice(4, 0, { label: "News", href: "/blog/" });
+  if (showNews) items.splice(4, 0, { label: "Blog", href: "/blog/" });
   return items;
 }
 

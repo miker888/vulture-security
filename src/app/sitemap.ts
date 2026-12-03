@@ -13,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...(posts.length > 0 ? [{ url: `${siteUrl}/blog/`, priority: 0.7 }] : []),
     ...posts.map((post) => ({
       url: `${siteUrl}/blog/${post.slug}/`,
-      lastModified: post.date || undefined,
+      lastModified: post.updated || post.date || undefined,
       priority: 0.6,
     })),
   ];

@@ -33,7 +33,7 @@ export default function Footer({ showNews = false }: { showNews?: boolean }) {
             <Link href="/#standard" className={linkClass}>Our Standard</Link>
             <Link href="/#industries" className={linkClass}>Industries</Link>
             {showNews && (
-              <Link href="/blog/" className={linkClass}>News and Updates</Link>
+              <Link href="/blog/" className={linkClass}>Security Blog</Link>
             )}
             <Link href="/risk-assessment/" className={linkClass}>Free Risk Assessment</Link>
           </nav>
@@ -58,7 +58,7 @@ export default function Footer({ showNews = false }: { showNews?: boolean }) {
 
         <div className="mt-12 flex flex-wrap justify-between gap-x-6 gap-y-3 border-t border-[#1f1f22] pt-6 text-[13px] text-mist">
           <span>
-            © {new Date().getFullYear()} {site.legalName}. All rights reserved.
+            © {new Date().getFullYear()} {site.legalName} All rights reserved.
           </span>
           {site.licence && <span>Alberta security services licence {site.licence}</span>}
         </div>

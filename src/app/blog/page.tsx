@@ -6,9 +6,10 @@ import { Eyebrow } from "@/components/ui";
 import { formatPostDate, getPublishedPosts } from "@/lib/posts";
 
 export const metadata: Metadata = {
-  title: "News & Updates",
+  title: "Security Blog: Guides for Calgary Businesses",
   description:
-    "Security insight, Calgary safety data and company updates from Vulture Security Services.",
+    "Practical security guides for Calgary property managers, builders, retailers and event organizers: fire watch, mobile patrol, loss prevention and more.",
+  alternates: { canonical: "/blog/" },
 };
 
 export default function BlogIndex() {
@@ -19,10 +20,14 @@ export default function BlogIndex() {
       <Header showNews />
       <main className="bg-paper text-graphite">
         <div className="wrap max-w-[960px] py-[clamp(48px,6vw,96px)]">
-          <Eyebrow tone="light">From the field</Eyebrow>
-          <h1 className="mt-4 font-display text-[clamp(48px,5vw,76px)] font-extrabold uppercase leading-[0.92]">
-            News and updates
+          <Eyebrow tone="light">Security blog</Eyebrow>
+          <h1 className="mt-4 font-display text-[clamp(42px,5vw,72px)] font-extrabold uppercase leading-[0.92]">
+            Security guides for Calgary businesses
           </h1>
+          <p className="mt-5 max-w-[680px] text-lg leading-relaxed text-slate">
+            Plain answers to the questions we hear most from property managers, builders, retailers
+            and event organizers across Calgary.
+          </p>
 
           {posts.length === 0 ? (
             <p className="mt-10 text-lg text-slate">No posts published yet. Check back soon.</p>
@@ -32,7 +37,7 @@ export default function BlogIndex() {
                 <li key={post.slug} className="border-b border-[#d9d4cc]">
                   <Link href={`/blog/${post.slug}/`} className="group flex flex-col gap-2.5 py-9">
                     <span className="text-sm font-semibold text-pebble">
-                      {formatPostDate(post.date)} · {post.author}
+                      {formatPostDate(post.date)} · {post.readingMinutes} min read
                     </span>
                     <span className="font-display text-[clamp(26px,2.6vw,34px)] font-extrabold uppercase leading-[1.05] group-hover:text-brand-deep">
                       {post.title}

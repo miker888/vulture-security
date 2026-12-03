@@ -60,8 +60,8 @@ export default function Header({ showNews = false }: { showNews?: boolean }) {
               <Link
                 key={item.label}
                 href={item.href}
-                className={`text-[#e7e7e9] transition-colors hover:text-brand-hot ${
-                  item.label === "News" ? "hidden xl:inline" : ""
+                className={`whitespace-nowrap text-[#e7e7e9] transition-colors hover:text-brand-hot ${
+                  item.label === "Blog" ? "hidden xl:inline" : ""
                 }`}
               >
                 {item.label}
