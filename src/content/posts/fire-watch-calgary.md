@@ -65,4 +65,4 @@ Vulture Security provides fire watch across Calgary for occupied buildings, vaca
 
 If a system is down now, call us at [587-205-8148](tel:+15872058148). For a planned shutdown, [book a free risk assessment](/risk-assessment/) and we'll plan coverage around your contractor's schedule.
 
-**Related:** [Construction site security in Calgary](/blog/construction-site-security-calgary/) · [How to choose a security company in Calgary](/blog/how-to-choose-a-security-company-calgary/)
+**Related:** [Security guard vs. cameras: why fire watch still needs a person](/blog/security-guard-vs-cameras-fire-watch/) · [Construction site security in Calgary](/blog/construction-site-security-calgary/) · [How to choose a security company in Calgary](/blog/how-to-choose-a-security-company-calgary/)
